@@ -160,12 +160,11 @@ export function GluringApp({story,ownedStories=[],footer,settings}:{story:Story;
       return <li key={id} className={walked?'seen walked':'seen'}><span className="gl-check" aria-label={walked?'已走过':'未走过'}>{walked?'✓':''}</span><b>{id}</b> {sc.title} <span className="gl-tree-mode">{modeText[sc.mode]??sc.mode}</span>
        {end&&<span className={`gl-tree-end ${end.kind}`}>{endingName[end.kind]??end.kind}：{end.title}</span>}
        <button type="button" onClick={()=>{setState(s=>restartFrom(s,id));setPanel('none');}}>从这里开始</button></li>;})}</ol>}</>}
-    {panel==='collection'&&<><h3>联系人</h3>
-     <div className="gl-contacts">{(story.contacts??[]).map(c=><div key={c.name} className="gl-contact">{c.avatar&&<button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:contactImages,index:contactImages.findIndex(x=>x.src===c.avatar)})}><img src={c.avatar} alt={c.name} onError={e=>{e.currentTarget.hidden=true;}}/></button>}<b>{c.name}</b>{c.note&&<small>{c.note}</small>}</div>)}</div>
-     {!!story.profilePictures?.length&&<><h3>头像（{story.profilePictures.length}）</h3><div className="gl-avatars">{story.profilePictures.map((src,i)=><button key={src} type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:pictureImages,index:i})}><img src={src} alt={`头像 ${i+1}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/></button>)}</div></>}
-     {!!wallpapers.length&&<><h3>壁纸（{wallpapers.length}）</h3><div className="gl-wallpapers">{wallpapers.map((w,i)=><figure key={w.id}><button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:wallpaperImages,index:i,large:true})}><img src={w.thumb} alt={`壁纸 ${w.scene}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/>{w.animated&&<span className="gl-wp-tag">动态</span>}</button>
-      <figcaption><b>{w.scene}</b> {story.scenes[w.scene]?.title}<button type="button" onClick={()=>{setState(s=>restartFrom(s,w.scene));setPanel('none');}}>去 {w.scene}</button></figcaption></figure>)}</div></>}
-     <h3>收藏（{story.collectibles.length}）</h3><ul>{story.collectibles.map(c=><li key={c.id} className="gl-collect seen">{c.icon&&<img src={c.icon} alt="" onError={e=>{e.currentTarget.hidden=true;}}/>}{c.name}<button type="button" onClick={()=>{setState(s=>restartFrom(s,c.scene));setPanel('none');}}>去 {c.scene}</button></li>)}</ul></>}
+    {panel==='collection'&&<><Fold title="联系人" count={story.contacts?.length} open><div className="gl-contacts">{(story.contacts??[]).map(c=><div key={c.name} className="gl-contact">{c.avatar&&<button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:contactImages,index:contactImages.findIndex(x=>x.src===c.avatar)})}><img src={c.avatar} alt={c.name} onError={e=>{e.currentTarget.hidden=true;}}/></button>}<b>{c.name}</b>{c.note&&<small>{c.note}</small>}</div>)}</div></Fold>
+     {!!story.profilePictures?.length&&<Fold title="头像" count={story.profilePictures.length}><div className="gl-avatars">{story.profilePictures.map((src,i)=><button key={src} type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:pictureImages,index:i})}><img src={src} alt={`头像 ${i+1}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/></button>)}</div></Fold>}
+     {!!wallpapers.length&&<Fold title="壁纸" count={wallpapers.length} open><div className="gl-wallpapers">{wallpapers.map((w,i)=><figure key={w.id}><button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:wallpaperImages,index:i,large:true})}><img src={w.thumb} alt={`壁纸 ${w.scene}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/>{w.animated&&<span className="gl-wp-tag">动态</span>}</button>
+      <figcaption><b>{w.scene}</b> {story.scenes[w.scene]?.title}<button type="button" onClick={()=>{setState(s=>restartFrom(s,w.scene));setPanel('none');}}>去 {w.scene}</button></figcaption></figure>)}</div></Fold>}
+     <Fold title="收藏" count={story.collectibles.length} open><ul className="gl-collect-list">{story.collectibles.map(c=><li key={c.id} className="gl-collect seen">{c.icon&&<img src={c.icon} alt="" onError={e=>{e.currentTarget.hidden=true;}}/>}{c.name}<button type="button" onClick={()=>{setState(s=>restartFrom(s,c.scene));setPanel('none');}}>去 {c.scene}</button></li>)}</ul></Fold></>}
     {panel==='settings'&&<><h3>设置</h3>
      {settings}
      <label>玩家名称 <input value={nameDraft} onChange={e=>setNameDraft(e.target.value)}/></label>
@@ -176,6 +175,11 @@ export function GluringApp({story,ownedStories=[],footer,settings}:{story:Story;
   </main>
   <footer className="gl-foot">{footer??'点击手机画面可立即显示下一条。'}</footer>
  </div></PlayerName.Provider>;
+}
+
+/** A collapsible section of the 联系人 / 收藏 panel; its body scrolls inside a fixed-height box. */
+function Fold({title,count,open,children}:{title:string;count?:number;open?:boolean;children:ReactNode}){
+ return <details className="gl-fold" open={open}><summary>{title}{count!==undefined&&`（${count}）`}</summary><div className="gl-fold-body">{children}</div></details>;
 }
 
 /** Visual-novel scene: background, speaker name and the current line, like the game's timeline dialogue box. */

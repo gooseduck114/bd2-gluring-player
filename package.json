@@ -1,7 +1,7 @@
 {
   "name": "bd2-gluring-player",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A fan-made web player for Brown Dust 2's Gluring (Glulink) phone-chat interaction, fed by data you export from your own game client.",
   "license": "MIT",
   "type": "module",

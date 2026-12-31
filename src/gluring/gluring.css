@@ -181,3 +181,11 @@
 .gl-wp-tag{position:absolute;top:6px;left:6px;padding:1px 6px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;line-height:1.6}
 .gl-lightbox.gl-lb-large img{width:min(92vw,86vh);border-radius:12px;background:#000}
 .gl-lb-large .gl-lb-prev{left:16px}.gl-lb-large .gl-lb-next{right:16px}
+/* 联系人 / 收藏: collapsible sections, each scrolling in its own box */
+.gl-fold{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--gl-box)}
+.gl-fold>summary{cursor:pointer;padding:8px 12px;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
+.gl-fold>summary::-webkit-details-marker{display:none}.gl-fold>summary::before{content:'▸';transition:transform .15s}.gl-fold[open]>summary::before{transform:rotate(90deg)}
+.gl-fold-body{max-height:min(320px,40vh);overflow-y:auto;padding:4px 12px 12px;scrollbar-width:thin;scrollbar-color:#3fbf7f #e3f4ea}
+.gl-fold-body::-webkit-scrollbar{width:8px}.gl-fold-body::-webkit-scrollbar-thumb{background:#3fbf7f;border-radius:8px}.gl-fold-body::-webkit-scrollbar-track{background:#e3f4ea;border-radius:8px}
+.gl-collect-list{margin:0;padding-left:18px}
+.gl-panel>.gl-fold:first-of-type{margin-top:40px}
