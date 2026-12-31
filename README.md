@@ -1,24 +1,23 @@
-# BD2 Gluring Player · 格鲁铃播放器
+# BD2 Gluring Player
+
+**English** | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml/badge.svg)](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-《棕色尘埃 2》（Brown Dust 2）2026-12-31 更新加入了格鲁铃（グルリング / Gluring，客户端内部名 Glulink）：以手机聊天、语音和视频通话推进的恋爱剧情，多分支、多结局。本仓库是它的**非官方网页复刻播放器**，外加一组从**你自己的游戏客户端**导出剧情数据的工具。
+The 2026-12-31 update of Brown Dust 2 added Gluring (グルリング, internal name Glulink): a branching, multi-ending dating story told through text chat, voice calls and video calls. This repository is an **unofficial web re-creation of its player**, plus tools that export the story data from **your own game client**.
 
-- 手机聊天、语音通话 / 留言、视频通话（Spine 4.2 动作 + 口型）、视觉小说（背景、站立 Spine、表情、特写插图）四种演出
-- 全部分支和结局：攻略树（分支图）、可从任意节点重新开始、研究模式解锁全部选项
-- 联系人、头像、收藏、动态
-- 五种语言文本切换（简中、繁中、韩、日、英），日语语音
-- 浅色 / 深色主题
+- Four kinds of scenes: text chat, voice call / voicemail, video call (Spine 4.2 motions with lip sync) and visual novel (backgrounds, standing Spine, face portraits, special illustrations)
+- Every branch and ending: a branch map, restart from any node, and a research mode that unlocks every option
+- Contacts, profile pictures, collectibles and social feed posts
+- Text in five languages (Simplified Chinese, Traditional Chinese, Korean, Japanese, English), Japanese voice
+- Light and dark themes
 
-> **本仓库不包含任何游戏内容。** 剧情文本、图片、动画、语音都归 NEOWIZ、Gamfs 及相关权利人所有，需要你从自己合法安装的客户端导出，只在本机使用。没有导出数据时，播放器会播放一段内置的**原创示例剧情**（占位图），用来试用界面。
-> No game content is included. Export it from your own client for local use. Without it the player runs a short original sample story.
+> **No game content is included.** Story text, images, animation and voice belong to NEOWIZ, Gamfs and their licensors. Export them from your own legitimately installed client, for local use only. Without them the player runs a short **original sample story** with placeholder images so you can try the interface.
 
-English summary at the [end of this page](#english).
+## Quick start (sample only)
 
-## 快速开始（只看示例）
-
-需要 Node.js 22+。
+Requires Node.js 22+.
 
 ```bash
 git clone https://github.com/waynewhbaaa/bd2-gluring-player.git
@@ -27,77 +26,66 @@ npm ci
 npm run dev          # http://localhost:5173/
 ```
 
-也可以直接下载 [Releases](https://github.com/waynewhbaaa/bd2-gluring-player/releases) 里的 `bd2-gluring-player-<版本>.zip`（已构建好的网页，含示例剧情），解压后用任意静态服务器打开，例如：
+Or download `bd2-gluring-player-<version>.zip` from [Releases](https://github.com/waynewhbaaa/bd2-gluring-player/releases) (the built player with the sample story), unzip it and serve the folder with any static server:
 
 ```bash
-cd bd2-gluring-player && python3 -m http.server 8000   # http://localhost:8000/
+cd bd2-gluring-player-v0.1.0 && python3 -m http.server 8000   # http://localhost:8000/
 ```
 
-（直接双击 `index.html` 用 `file://` 打开不行，浏览器会拦下 `fetch`。）
+(Opening `index.html` directly from `file://` won't work: the browser blocks `fetch`.)
 
-## 播放完整剧情
+## Playing the full story
 
-1. 按 [docs/pipeline.md](docs/pipeline.md) 从你自己的 PC 客户端导出：
-   - `public/story/glulink-3303.json`（剧情、分支、文本）
-   - `public/story/lipsync-3303.json`（视频通话口型，可选）
-   - `public/gluring-media/`（图片、Spine 模型、语音）
-2. `npm run dev`，页面会自动改用你的数据（页脚会显示文本覆盖率）。
-3. 想要构建好的版本：`npm run build`，输出在 `dist/`。注意 `public/` 下的数据会被一起复制进 `dist/`，**不要把这样的 `dist/` 发布出去**。
+1. Follow [docs/pipeline.md](docs/pipeline.md) to export from your own PC client:
+   - `public/story/glulink-3303.json` (story, branches, text)
+   - `public/story/lipsync-3303.json` (video-call lip sync, optional)
+   - `public/gluring-media/` (images, Spine models, voice)
+2. Run `npm run dev`. The page switches to your data on its own; the footer shows the text coverage.
+3. For a built copy, run `npm run build` (output in `dist/`). Everything under `public/` is copied into `dist/` as well, so **never publish such a `dist/`**.
 
-用 Release 压缩包时，把同样的 `story/` 和 `gluring-media/` 文件夹放到解压目录（和 `index.html` 同级）即可。
+With the Release zip, put the same `story/` and `gluring-media/` folders next to `index.html`.
 
-## 操作
+## Controls
 
-| 操作 | 说明 |
+| Action | What it does |
 | --- | --- |
-| 点击手机画面 | 立即显示下一句（有语音时跳过当前语音） |
-| 跳过 / 暂停 / 自动 | 工具栏；「自动」自动推进台词 |
-| 分支图 | 查看攻略树，点节点从那里开始；通关后结局卡上也有入口 |
-| 记录 | 本次游玩的对话记录 |
-| 联系人 / 收藏 | 头像（可放大，用方向键翻看）、收藏品 |
-| 设置 | 语言、玩家名字（替换剧情里的 `{MASTER_NAME}`）、研究模式（解锁全部选项和分支图） |
-| 地址里的 `#S2` 这类场景 id | 直接跳到该场景（需要已解锁或研究模式） |
+| Click the phone screen | Show the next line now (skips the current voice line) |
+| Skip / Pause / Auto | Toolbar; Auto advances the lines for you |
+| Branch map (分支图) | The story tree; click a node to play from there. Ending cards also link to it after a clear |
+| Log (记录) | The conversation so far |
+| Contacts / Collection (联系人 / 收藏) | Profile pictures (open them large and browse with the arrow keys) and collectibles |
+| Settings (设置) | Language, player name (fills `{MASTER_NAME}` in the story), research mode (unlocks every option and the branch map) |
+| A scene id in the address, such as `#S2` | Jump to that scene (it must be unlocked, or research mode on) |
 
-进度存在浏览器的 localStorage 里。
+The interface labels are in Chinese; the story text follows the language you pick. Progress is kept in the browser's localStorage.
 
-## 项目结构
+## Layout
 
 ```text
-src/gluring/engine.ts        剧情引擎：纯函数、可序列化（场景、选项、结局、进度、分支图）
-src/gluring/glulink.ts       把导出的 story JSON 转成引擎的 Story
-src/gluring/GluringApp.tsx   手机界面与四种演出
-src/gluring/VideoCallSpine.tsx / StandSpine.tsx   Spine 4.2 视频通话（含口型）与视觉小说站立动画
-src/gluring/BranchGraph.tsx  攻略树
-src/gluring/paths.ts         数据和素材的 URL（相对 index.html）
-public/sample/               原创示例剧情和占位图（tools/make_sample.py 生成）
-tools/                       Python 导出工具（见 docs/pipeline.md）
+src/gluring/engine.ts        story engine: pure, serialisable functions (scenes, choices, endings, progress, branch map)
+src/gluring/glulink.ts       turns the exported story JSON into the engine's Story
+src/gluring/GluringApp.tsx   phone UI and the four scene kinds
+src/gluring/VideoCallSpine.tsx / StandSpine.tsx   Spine 4.2 video call (with lip sync) and visual-novel standing animation
+src/gluring/BranchGraph.tsx  branch map
+src/gluring/paths.ts         URLs of the data and media (relative to index.html)
+public/sample/               original sample story and placeholder images (made by tools/make_sample.py)
+tools/                       Python export tools (see docs/pipeline.md)
 ```
 
-## 开发
+## Development
 
 ```bash
-npm test             # Vitest；有 public/story/ 时额外跑整部剧情的审计（每个场景、每个选项都走到底）
-npm run build        # 类型检查 + 构建到 dist/
-npm run sample       # 重新生成示例剧情（需要 Pillow）
+npm test             # Vitest; with public/story/ present it also audits the whole story (every scene, every option, played to the end)
+npm run build        # type check + build to dist/
+npm run sample       # regenerate the sample story (needs Pillow)
 ```
 
-## 致谢
+## Acknowledgements
 
-感谢 [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes)、[UnityPy](https://github.com/K0lb3/UnityPy)、[vgmstream](https://github.com/vgmstream/vgmstream)、[dnfile](https://github.com/malwarefrank/dnfile)、[React](https://github.com/facebook/react)、[Vite](https://github.com/vitejs/vite)、[Vitest](https://github.com/vitest-dev/vitest)、[Testing Library](https://github.com/testing-library)、[FFmpeg](https://ffmpeg.org/) 等开源项目；系统规则参考了 [GameWith 攻略](https://gamewith.jp/browndust2/597313)。完整清单、用途和各自协议见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Thanks to [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes), [UnityPy](https://github.com/K0lb3/UnityPy), [vgmstream](https://github.com/vgmstream/vgmstream), [dnfile](https://github.com/malwarefrank/dnfile), [React](https://github.com/facebook/react), [Vite](https://github.com/vitejs/vite), [Vitest](https://github.com/vitest-dev/vitest), [Testing Library](https://github.com/testing-library), [FFmpeg](https://ffmpeg.org/) and the other open-source projects this builds on. Game rules were cross-checked against the [GameWith guide](https://gamewith.jp/browndust2/597313). The full list, what each is used for and its license are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 协议与声明
+## License and disclaimer
 
-- 本仓库的代码和文档：[MIT](LICENSE)。
-- **Spine Runtimes 不是 MIT**：构建产物里打包了 Spine Runtimes，适用 [Spine Runtimes License](http://esotericsoftware.com/spine-runtimes-license)（随构建附带 `LICENSE-spine-runtimes.txt`）。按该协议，使用集成了 Spine Runtimes 的软件需要自己持有 Spine Editor 许可。
-- 这是粉丝制作的非官方项目，与 NEOWIZ、Gamfs 没有关联，也未获其认可。请遵守游戏的服务条款；不要上传或分发导出的游戏内容。权利人如有异议请开 issue，我们会尽快处理。
-
----
-
-## English
-
-**BD2 Gluring Player** is an unofficial web re-creation of Gluring (Glulink), the phone-chat dating interaction added to Brown Dust 2 on 2026-12-31: text chat, voice calls, Spine 4.2 video calls with lip sync, and visual-novel scenes, with every branch and ending, a branch map, collectibles and five text languages.
-
-- **No game content is included.** Export it from your own legitimately installed PC client with the tools in `tools/` (see [docs/pipeline.md](docs/pipeline.md)) into `public/story/` and `public/gluring-media/`, which Git ignores. Without it, the player runs a short original sample story.
-- The tools do not decrypt anything: they read the design-table cache as plain SQLite, the Unity bundles with UnityPy and the voice banks with vgmstream.
-- Quick start: `npm ci && npm run dev`, or download the built player from Releases and serve the folder with any static server.
-- Code: MIT. The bundled Spine Runtimes are under the Spine Runtimes License (each user needs their own Spine Editor license). Brown Dust 2 belongs to NEOWIZ, Gamfs and their licensors; this project is not affiliated with or endorsed by them. Full credits in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Code and documentation in this repository: [MIT](LICENSE).
+- **The Spine Runtimes are not MIT.** The built player bundles them under the [Spine Runtimes License](http://esotericsoftware.com/spine-runtimes-license) (shipped as `LICENSE-spine-runtimes.txt`). Under that license, each user of software that integrates the Spine Runtimes needs their own Spine Editor license.
+- This is an unofficial fan project, not affiliated with or endorsed by NEOWIZ or Gamfs. Follow the game's terms of service, and don't upload or share exported game content. Rights holders with concerns, please open an issue and we will respond promptly.
