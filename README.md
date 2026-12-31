@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-[![CI](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml/badge.svg)](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml)
+[![CI](https://github.com/gooseduck114/bd2-gluring-player/actions/workflows/ci.yml/badge.svg)](https://github.com/gooseduck114/bd2-gluring-player/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The 2026-12-31 update of Brown Dust 2 added Gluring (グルリング, internal name Glulink): a branching, multi-ending dating story told through text chat, voice calls and video calls. This repository is an **unofficial web re-creation of its player**, plus tools that export the story data from **your own game client**.
@@ -20,13 +20,13 @@ The 2026-12-31 update of Brown Dust 2 added Gluring (グルリング, internal n
 Requires Node.js 22+.
 
 ```bash
-git clone https://github.com/waynewhbaaa/bd2-gluring-player.git
+git clone https://github.com/gooseduck114/bd2-gluring-player.git
 cd bd2-gluring-player
 npm ci
 npm run dev          # http://localhost:5173/
 ```
 
-Or download `bd2-gluring-player-<version>.zip` from [Releases](https://github.com/waynewhbaaa/bd2-gluring-player/releases) (the built player with the sample story), unzip it and serve the folder with any static server:
+Or download `bd2-gluring-player-<version>.zip` from [Releases](https://github.com/gooseduck114/bd2-gluring-player/releases) (the built player with the sample story), unzip it and serve the folder with any static server:
 
 ```bash
 cd bd2-gluring-player-v0.1.0 && python3 -m http.server 8000   # http://localhost:8000/

@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-[![CI](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml/badge.svg)](https://github.com/waynewhbaaa/bd2-gluring-player/actions/workflows/ci.yml)
+[![CI](https://github.com/gooseduck114/bd2-gluring-player/actions/workflows/ci.yml/badge.svg)](https://github.com/gooseduck114/bd2-gluring-player/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 《棕色尘埃 2》（Brown Dust 2）2026-12-31 更新加入了格鲁铃（グルリング / Gluring，客户端内部名 Glulink）：以手机聊天、语音和视频通话推进的恋爱剧情，多分支、多结局。本仓库是它的**非官方网页复刻播放器**，外加一组从**你自己的游戏客户端**导出剧情数据的工具。
@@ -20,13 +20,13 @@
 需要 Node.js 22+。
 
 ```bash
-git clone https://github.com/waynewhbaaa/bd2-gluring-player.git
+git clone https://github.com/gooseduck114/bd2-gluring-player.git
 cd bd2-gluring-player
 npm ci
 npm run dev          # http://localhost:5173/
 ```
 
-也可以直接下载 [Releases](https://github.com/waynewhbaaa/bd2-gluring-player/releases) 里的 `bd2-gluring-player-<版本>.zip`（已构建好的网页，含示例剧情），解压后用任意静态服务器打开，例如：
+也可以直接下载 [Releases](https://github.com/gooseduck114/bd2-gluring-player/releases) 里的 `bd2-gluring-player-<版本>.zip`（已构建好的网页，含示例剧情），解压后用任意静态服务器打开，例如：
 
 ```bash
 cd bd2-gluring-player-v0.1.0 && python3 -m http.server 8000   # http://localhost:8000/
