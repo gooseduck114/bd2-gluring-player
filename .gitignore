@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# Data and media you export from your own game client. Never commit them.
+public/story/*
+!public/story/.gitkeep
+public/gluring-media/*
+!public/gluring-media/.gitkeep
+tools/out/
+tools/design-decoded/
+*.sqlite
+__pycache__/

@@ -1,0 +1,278 @@
+{
+ "id": "sample",
+ "costume": 0,
+ "visibleSkins": [],
+ "npc": {
+  "name": {
+   "id": 900001,
+   "zh-Hans": "向导",
+   "ja": "ガイド",
+   "en": "Guide"
+  }
+ },
+ "defaults": {
+  "DefaultProfilePictureId": 1
+ },
+ "start": "A0",
+ "scenes": [
+  {
+   "id": "A0",
+   "node": 0,
+   "mode": "chat",
+   "title": {
+    "id": 900002,
+    "zh-Hans": "下雨的傍晚",
+    "ja": "雨の夕方",
+    "en": "A Rainy Evening"
+   },
+   "synopsis": {
+    "id": 900003,
+    "zh-Hans": "示例：手机聊天。",
+    "ja": "サンプル：チャット。",
+    "en": "Sample: text chat."
+   },
+   "steps": [
+    {
+     "type": "msg",
+     "from": "npc",
+     "text": {
+      "id": 900004,
+      "zh-Hans": "在吗？外面突然下大雨了…",
+      "ja": "いる？外、急に大雨になっちゃって…",
+      "en": "You there? It just started pouring outside..."
+     }
+    },
+    {
+     "type": "msg",
+     "from": "player",
+     "text": {
+      "id": 900005,
+      "zh-Hans": "在。你带伞了吗？",
+      "ja": "いるよ。傘は持ってる？",
+      "en": "I'm here. Did you bring an umbrella?"
+     }
+    },
+    {
+     "type": "msg",
+     "from": "npc",
+     "text": {
+      "id": 900006,
+      "zh-Hans": "没有 (；´д｀) 我在街角的咖啡店躲雨。",
+      "ja": "ない (；´д｀) 角のカフェで雨宿りしてる。",
+      "en": "Nope (;´д`) I'm waiting it out at the corner café."
+     }
+    }
+   ],
+   "sns": [],
+   "profilePictures": [],
+   "next": "A1"
+  },
+  {
+   "id": "A1",
+   "node": 0,
+   "mode": "novel",
+   "title": {
+    "id": 900007,
+    "zh-Hans": "街角的咖啡店",
+    "ja": "角のカフェ",
+    "en": "The Corner Café"
+   },
+   "synopsis": {
+    "id": 900008,
+    "zh-Hans": "示例：视觉小说与选择。",
+    "ja": "サンプル：ノベルと選択肢。",
+    "en": "Sample: visual novel and a choice."
+   },
+   "steps": [
+    {
+     "type": "line",
+     "kind": "narration",
+     "text": {
+      "id": 900009,
+      "zh-Hans": "玻璃窗上全是雨痕，店里只剩下咖啡机的声音。",
+      "ja": "窓ガラスは雨粒だらけで、店内にはコーヒーマシンの音だけが響く。",
+      "en": "Rain streaks the windows; only the coffee machine hums inside."
+     },
+     "id": 1
+    },
+    {
+     "type": "line",
+     "kind": "char",
+     "text": {
+      "id": 900011,
+      "zh-Hans": "你真的来了！我还以为你会说“等雨停”。",
+      "ja": "本当に来てくれたんだ！「止むまで待って」って言うと思ってた。",
+      "en": "You actually came! I thought you'd say \"wait for it to stop.\""
+     },
+     "name": {
+      "id": 900010,
+      "zh-Hans": "小雨",
+      "ja": "コサメ",
+      "en": "Kosame"
+     },
+     "id": 2
+    },
+    {
+     "type": "line",
+     "kind": "player",
+     "text": {
+      "id": 900012,
+      "zh-Hans": "（要怎么回答呢？）",
+      "ja": "（どう答えよう？）",
+      "en": "(How should I answer?)"
+     },
+     "id": 3
+    },
+    {
+     "type": "choice",
+     "id": "A1",
+     "options": [
+      {
+       "id": "B1",
+       "label": {
+        "id": 900013,
+        "zh-Hans": "（把伞递给她）",
+        "ja": "（傘を差し出す）",
+        "en": "(Hand her the umbrella)"
+       },
+       "next": "B1"
+      },
+      {
+       "id": "C1",
+       "label": {
+        "id": 900014,
+        "zh-Hans": "（说自己只是路过）",
+        "ja": "（通りがかっただけと言う）",
+        "en": "(Say you were just passing by)"
+       },
+       "next": "C1",
+       "afterClear": true
+      }
+     ]
+    }
+   ],
+   "sns": [],
+   "profilePictures": []
+  },
+  {
+   "id": "B1",
+   "node": 0,
+   "mode": "call",
+   "title": {
+    "id": 900015,
+    "zh-Hans": "回家路上的电话",
+    "ja": "帰り道の電話",
+    "en": "A Call on the Way Home"
+   },
+   "synopsis": {
+    "id": 900016,
+    "zh-Hans": "示例：语音通话。",
+    "ja": "サンプル：音声通話。",
+    "en": "Sample: voice call."
+   },
+   "steps": [
+    {
+     "type": "line",
+     "kind": "char",
+     "text": {
+      "id": 900017,
+      "zh-Hans": "今天谢谢你。下次换我请你喝咖啡。",
+      "ja": "今日はありがとう。次は私がコーヒーおごるね。",
+      "en": "Thanks for today. Next time the coffee is on me."
+     },
+     "speaker": "veila",
+     "id": 1
+    },
+    {
+     "type": "line",
+     "kind": "player",
+     "text": {
+      "id": 900018,
+      "zh-Hans": "那就说好了。",
+      "ja": "じゃあ約束ね。",
+      "en": "It's a promise, then."
+     },
+     "id": 2
+    },
+    {
+     "type": "ending",
+     "kind": "happy",
+     "id": "B1",
+     "title": {
+      "id": 900019,
+      "zh-Hans": "雨停之后",
+      "ja": "雨上がり",
+      "en": "After the Rain"
+     }
+    }
+   ],
+   "sns": [],
+   "profilePictures": [],
+   "rewards": [
+    {
+     "type": 75,
+     "id": 1,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "node": 0,
+   "mode": "chat",
+   "title": {
+    "id": 900020,
+    "zh-Hans": "已读不回",
+    "ja": "既読スルー",
+    "en": "Left on Read"
+   },
+   "synopsis": {
+    "id": 900021,
+    "zh-Hans": "示例：Bad End（通关后开放）。",
+    "ja": "サンプル：Bad End（クリア後解放）。",
+    "en": "Sample: a bad end, opened after a clear."
+   },
+   "steps": [
+    {
+     "type": "msg",
+     "from": "npc",
+     "text": {
+      "id": 900022,
+      "zh-Hans": "…这样啊。那我再等等吧。",
+      "ja": "…そっか。じゃあもう少し待ってみる。",
+      "en": "...I see. I'll wait a little longer, then."
+     }
+    },
+    {
+     "type": "ending",
+     "kind": "bad",
+     "id": "C1",
+     "title": {
+      "id": 900023,
+      "zh-Hans": "没有带伞的人",
+      "ja": "傘のない人",
+      "en": "Without an Umbrella"
+     }
+    }
+   ],
+   "sns": [],
+   "profilePictures": []
+  }
+ ],
+ "collectibles": [
+  {
+   "id": 1,
+   "sprite": "icon_glulink_collection_1",
+   "name": {
+    "id": 900024,
+    "zh-Hans": "折叠伞",
+    "ja": "折りたたみ傘",
+    "en": "Folding Umbrella"
+   }
+  }
+ ],
+ "textCoverage": {
+  "referenced": 24,
+  "resolved": 24
+ }
+}

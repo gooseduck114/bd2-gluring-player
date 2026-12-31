@@ -1,0 +1,4 @@
+UnityPy==1.26.2
+dnfile>=0.18
+Pillow>=10
+numpy>=1.26  # only for lipsync_vowel_bands.py

@@ -1,0 +1,35 @@
+name: Release
+# Push a tag like v0.1.0 to build the player (with the original sample story only) and attach it to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Refuse to ship game data
+        run: |
+          if find dist/story dist/gluring-media -type f ! -name .gitkeep | grep -q .; then
+            echo "dist/ contains exported game data"; exit 1
+          fi
+      - name: Package
+        run: |
+          name="bd2-gluring-player-${GITHUB_REF_NAME}"
+          mv dist "$name" && zip -qr "$name.zip" "$name"
+          sha256sum "$name.zip" > "$name.zip.sha256"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="bd2-gluring-player-${GITHUB_REF_NAME}"
+          gh release create "$GITHUB_REF_NAME" "$name.zip" "$name.zip.sha256" --title "$GITHUB_REF_NAME" --generate-notes
