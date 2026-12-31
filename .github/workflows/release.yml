@@ -1,10 +1,13 @@
 name: Release
-# Push a tag like v0.1.0 to build the player (with the original sample story only) and attach it to a GitHub Release.
+# Publish a GitHub Release (for example v0.1.0) and this builds the player (with the original sample story only)
+# and attaches the zip to it.
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 permissions:
   contents: write
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name }}
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -24,12 +27,12 @@ jobs:
           fi
       - name: Package
         run: |
-          name="bd2-gluring-player-${GITHUB_REF_NAME}"
+          name="bd2-gluring-player-${RELEASE_TAG}"
           mv dist "$name" && zip -qr "$name.zip" "$name"
           sha256sum "$name.zip" > "$name.zip.sha256"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          name="bd2-gluring-player-${GITHUB_REF_NAME}"
-          gh release create "$GITHUB_REF_NAME" "$name.zip" "$name.zip.sha256" --title "$GITHUB_REF_NAME" --generate-notes
+          name="bd2-gluring-player-${RELEASE_TAG}"
+          gh release upload "$RELEASE_TAG" "$name.zip" "$name.zip.sha256" --clobber
