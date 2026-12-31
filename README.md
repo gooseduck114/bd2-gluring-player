@@ -36,7 +36,7 @@ cd bd2-gluring-player-v0.1.0 && python3 -m http.server 8000   # http://localhost
 
 ## Playing the full story
 
-1. Follow [docs/pipeline.md](docs/pipeline.md) to export from your own PC client:
+1. Get the client files ([docs/getting-assets.md](docs/getting-assets.md): what you need, where it is on your PC, and how we fetched the bundles with the ReDustX approach), then follow [docs/pipeline.md](docs/pipeline.md) to export:
    - `public/story/glulink-3303.json` (story, branches, text)
    - `public/story/lipsync-3303.json` (video-call lip sync, optional)
    - `public/gluring-media/` (images, Spine models, voice)
@@ -82,7 +82,7 @@ npm run sample       # regenerate the sample story (needs Pillow)
 
 ## Acknowledgements
 
-Thanks to [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes), [UnityPy](https://github.com/K0lb3/UnityPy), [vgmstream](https://github.com/vgmstream/vgmstream), [dnfile](https://github.com/malwarefrank/dnfile), [React](https://github.com/facebook/react), [Vite](https://github.com/vitejs/vite), [Vitest](https://github.com/vitest-dev/vitest), [Testing Library](https://github.com/testing-library), [FFmpeg](https://ffmpeg.org/) and the other open-source projects this builds on. Game rules were cross-checked against the [GameWith guide](https://gamewith.jp/browndust2/597313). The full list, what each is used for and its license are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Thanks to [ReDustX](https://github.com/Jelosus2/ReDustX) and [BD2-L2D-Viewer](https://github.com/Jelosus2/BD2-L2D-Viewer) by Jelosus2, [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes), [UnityPy](https://github.com/K0lb3/UnityPy), [vgmstream](https://github.com/vgmstream/vgmstream), [dnfile](https://github.com/malwarefrank/dnfile), [React](https://github.com/facebook/react), [Vite](https://github.com/vitejs/vite), [Vitest](https://github.com/vitest-dev/vitest), [Testing Library](https://github.com/testing-library), [FFmpeg](https://ffmpeg.org/) and the other open-source projects this builds on. Game rules were cross-checked against the [GameWith guide](https://gamewith.jp/browndust2/597313). The full list, what each is used for and its license are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License and disclaimer
 

@@ -36,7 +36,7 @@ cd bd2-gluring-player-v0.1.0 && python3 -m http.server 8000   # http://localhost
 
 ## 播放完整剧情
 
-1. 按 [docs/pipeline.zh-CN.md](docs/pipeline.zh-CN.md) 从你自己的 PC 客户端导出：
+1. 先取得客户端文件（[docs/getting-assets.zh-CN.md](docs/getting-assets.zh-CN.md)：需要哪些、在电脑哪里、我们怎样按 ReDustX 的流程取 bundle），再按 [docs/pipeline.zh-CN.md](docs/pipeline.zh-CN.md) 导出：
    - `public/story/glulink-3303.json`（剧情、分支、文本）
    - `public/story/lipsync-3303.json`（视频通话口型，可选）
    - `public/gluring-media/`（图片、Spine 模型、语音）
@@ -82,7 +82,7 @@ npm run sample       # 重新生成示例剧情（需要 Pillow）
 
 ## 致谢
 
-感谢 [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes)、[UnityPy](https://github.com/K0lb3/UnityPy)、[vgmstream](https://github.com/vgmstream/vgmstream)、[dnfile](https://github.com/malwarefrank/dnfile)、[React](https://github.com/facebook/react)、[Vite](https://github.com/vitejs/vite)、[Vitest](https://github.com/vitest-dev/vitest)、[Testing Library](https://github.com/testing-library)、[FFmpeg](https://ffmpeg.org/) 等开源项目；系统规则参考了 [GameWith 攻略](https://gamewith.jp/browndust2/597313)。完整清单、用途和各自协议见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+感谢 Jelosus2 的 [ReDustX](https://github.com/Jelosus2/ReDustX) 和 [BD2-L2D-Viewer](https://github.com/Jelosus2/BD2-L2D-Viewer)，以及 [Spine Runtimes](https://github.com/EsotericSoftware/spine-runtimes)、[UnityPy](https://github.com/K0lb3/UnityPy)、[vgmstream](https://github.com/vgmstream/vgmstream)、[dnfile](https://github.com/malwarefrank/dnfile)、[React](https://github.com/facebook/react)、[Vite](https://github.com/vitejs/vite)、[Vitest](https://github.com/vitest-dev/vitest)、[Testing Library](https://github.com/testing-library)、[FFmpeg](https://ffmpeg.org/) 等开源项目；系统规则参考了 [GameWith 攻略](https://gamewith.jp/browndust2/597313)。完整清单、用途和各自协议见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 协议与声明
 

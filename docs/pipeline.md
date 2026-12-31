@@ -14,6 +14,8 @@ Without `public/story/glulink-3303.json` the player falls back to the original s
 
 ## Requirements
 
+Where each client file comes from: [getting-assets.md](getting-assets.md).
+
 - Your own legitimately installed Brown Dust 2 **PC standalone** client, played far enough to reach Gluring (the game then downloads the bundles it needs to your machine).
 - Python 3.11+ and `pip install -r tools/requirements.txt`.
 - For voice: [vgmstream-cli](https://github.com/vgmstream/vgmstream) and [FFmpeg](https://ffmpeg.org/) with libopus.

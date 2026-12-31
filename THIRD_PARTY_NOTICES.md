@@ -20,6 +20,8 @@ This project's own code is MIT-licensed. It stands on the open-source projects b
 
 | 项目 Project | 用途 Used for | 协议 License |
 | --- | --- | --- |
+| [ReDustX](https://github.com/Jelosus2/ReDustX)（Jelosus2，参考 revision `ff714d7`） | 资源发现与下载流程（MaintenanceInfo → catalog → bundle），见 [docs/getting-assets.md](docs/getting-assets.md) / asset discovery and download approach | MIT |
+| [BD2-L2D-Viewer](https://github.com/Jelosus2/BD2-L2D-Viewer)（Jelosus2） | 角色与服装 id 交叉核对 / cross-checking character and costume ids | MIT |
 | [UnityPy](https://github.com/K0lb3/UnityPy) | 解包 Unity AssetBundle（贴图、Spine 文本资源、MonoBehaviour 类型树）/ unpacking Unity asset bundles | MIT |
 | [dnfile](https://github.com/malwarefrank/dnfile) | 从 Assembly-CSharp.dll 读取 protobuf 字段号常量 / reading protobuf field-number constants | MIT |
 | [vgmstream](https://github.com/vgmstream/vgmstream) | 解码 FMOD FSB5（FADPCM）语音 / decoding FSB5 voice banks | ISC-style ([COPYING](https://github.com/vgmstream/vgmstream/blob/master/COPYING)) |

@@ -14,6 +14,8 @@
 
 ## 前提
 
+每个客户端文件从哪里来，见 [getting-assets.zh-CN.md](getting-assets.zh-CN.md)。
+
 - 你自己合法安装的 Brown Dust 2 **PC 独立版**客户端，且已经玩到格鲁铃内容（游戏会把需要的 bundle 下载到本机）。
 - Python 3.11+、`pip install -r tools/requirements.txt`。
 - 解码语音需要 [vgmstream-cli](https://github.com/vgmstream/vgmstream) 和 [FFmpeg](https://ffmpeg.org/)（带 libopus）。
