@@ -43,6 +43,7 @@ ReDustX 面向安卓版（`<平台>` = `Android`）。PC 独立版我们用同�
 | 视觉小说站立 Spine | `cutscenes-character…char003303`、`…char003383`、`…char003393` 和 NPC 骨架 |
 | 语音 | `local_video003303`（视频通话，用 `_jp_r18` 那个）、`local_char003303`（视觉小说） |
 | 音效 | `pack21000-sound_assets_all` |
+| 大厅壁纸与缩略图 | `common-specialillust_1`、`common-lobbysettingthumb_1`（357–375 是静态，420 是 Spine 动态壁纸） |
 | 背景、表情、特写插图 | 跑完 `export_glulink_calls.py` 后 `tools/out/asset-bundles.json` 列出的那些 |
 
 然后接着做 [pipeline.zh-CN.md](pipeline.zh-CN.md) 的第 3 步。

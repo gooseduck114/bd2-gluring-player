@@ -71,6 +71,7 @@ public/gluring-media/
 ├── vn/<face>.png                           对话框旁的表情 illust_face* / illust_npcface*
 ├── spine/videocall_<name>/<name>.skel|.atlas|.png   6 套视频通话 Spine 4.2
 ├── spine/stand/<skeleton>/<skeleton>.skel|.atlas|.png 视觉小说站立 Spine（char003303、char003383、char003393、npc300701）
+├── wallpaper/SpecialIllust<id>.webp、wallpaper/thumb_specialIllust_<id>.webp   场景解锁的大厅壁纸（节点奖励类型 25）及缩略图
 └── voice/Call_<id>.ogg                     语音
 ```
 

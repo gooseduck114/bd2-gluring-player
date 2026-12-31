@@ -175,3 +175,9 @@
 .gl-route li+li::before{content:'›';margin:0 6px 0 -2px;opacity:1;color:#3fbf7f;font-weight:700}
 .gl-route li.gl-route-here{background:none;font-weight:600}
 .gl-route button{background:var(--c-1a2533);color:inherit;border:1px solid var(--line);border-radius:8px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.gl-wallpapers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.gl-wallpapers figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.gl-wallpapers img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#0001}.gluring .gl-wallpapers .gl-zoom{position:relative;border-radius:10px}
+.gl-wallpapers figcaption{font-size:12px;line-height:1.35}.gl-wallpapers figcaption button{display:block;margin-top:2px;font-size:11px}
+.gl-wp-tag{position:absolute;top:6px;left:6px;padding:1px 6px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;line-height:1.6}
+.gl-lightbox.gl-lb-large img{width:min(92vw,86vh);border-radius:12px;background:#000}
+.gl-lb-large .gl-lb-prev{left:16px}.gl-lb-large .gl-lb-next{right:16px}

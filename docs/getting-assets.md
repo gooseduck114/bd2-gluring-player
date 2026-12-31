@@ -43,6 +43,7 @@ Search the catalog (`tools/catalog_lookup.py <catalog_alpha.json> <name>`) for:
 | Visual-novel standing Spine | `cutscenes-character…char003303`, `…char003383`, `…char003393` and the NPC skeleton |
 | Voice | `local_video003303` (video call; pick the `_jp_r18` one), `local_char003303` (visual novel) |
 | Sound effects | `pack21000-sound_assets_all` |
+| Lobby wallpapers and their thumbnails | `common-specialillust_1`, `common-lobbysettingthumb_1` (ids 357–375 static, 420 is the animated Spine one) |
 | Backgrounds, faces, special illustrations | whatever `tools/out/asset-bundles.json` lists after `export_glulink_calls.py` |
 
 Then continue with step 3 of [pipeline.md](pipeline.md).

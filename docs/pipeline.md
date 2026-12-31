@@ -71,6 +71,7 @@ public/gluring-media/
 ├── vn/<face>.png                           face portraits beside the text box, illust_face* / illust_npcface*
 ├── spine/videocall_<name>/<name>.skel|.atlas|.png    the 6 video-call Spine 4.2 models
 ├── spine/stand/<skeleton>/<skeleton>.skel|.atlas|.png visual-novel standing Spine (char003303, char003383, char003393, npc300701)
+├── wallpaper/SpecialIllust<id>.webp, wallpaper/thumb_specialIllust_<id>.webp   lobby wallpapers the scenes unlock (node reward type 25) and their thumbnails
 └── voice/Call_<id>.ogg                     voice
 ```
 

@@ -9,7 +9,7 @@ The 2026-12-31 update of Brown Dust 2 added Gluring (グルリング, internal n
 
 - Four kinds of scenes: text chat, voice call / voicemail, video call (Spine 4.2 motions with lip sync) and visual novel (backgrounds, standing Spine, face portraits, special illustrations)
 - Every branch and ending: a branch map, restart from any node, and a research mode that unlocks every option
-- Contacts, profile pictures, collectibles and social feed posts
+- Contacts, profile pictures, collectibles, social feed posts and the 20 lobby wallpapers the story unlocks
 - Text in five languages (Simplified Chinese, Traditional Chinese, Korean, Japanese, English), Japanese voice
 - Light and dark themes
 

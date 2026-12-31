@@ -1,4 +1,4 @@
-import type {Collectible,LineMeta,EndingKind,Scene,SceneMode,Step,Story} from './engine';
+import type {Collectible,Wallpaper,LineMeta,EndingKind,Scene,SceneMode,Step,Story} from './engine';
 import {MEDIA} from './paths';
 // Turns the client's Glulink tables (tools/build_story.py) into the player's Story.
 // Text resolves once the text tables are exported; until then a line shows its text id.
@@ -29,6 +29,9 @@ export function setGlulinkData(data:unknown){current=data as Raw;}
 export function glulinkRaw():Raw{if(!current)throw Error('Gluring story data is not loaded');return current;}
 /** Sprites unpacked from your own client's bundles, placed in public/gluring-media/ (never in Git). */
 export const media=(name:string)=>`${MEDIA}${name}.png`;
+/** Lobby wallpapers (common-specialillust_1 / common-lobbysettingthumb_1 bundles), converted to WebP, in gluring-media/wallpaper/. */
+export const wallpaper=(name:string)=>`${MEDIA}wallpaper/${name}.webp`;
+const ANIMATED_WALLPAPER=420;
 export const ownedSkin=(id:number)=>`skin:${id}`;
 
 /** Ending kinds from the branch layout: in each route the first option of the last choice reaches the special ending. */
@@ -50,7 +53,7 @@ function standOf(st:RawStep):LineMeta['stand']{
 const KNOWN_NEBRIS={'zh-Hans':'内布利斯','zh-Hant':'內布利斯',ja:'ネブリス',en:'Nebris',ko:'네브리스'} as unknown as Text;
 
 export function glulinkStory(lang:Lang='zh-Hans',r:Raw=glulinkRaw()):Story{
- const collectibles:Collectible[]=[],endings:Story['endings']=[];
+ const collectibles:Collectible[]=[],wallpapers:Wallpaper[]=[],endings:Story['endings']=[];
  const scenes:Record<string,Scene>={};
  for(const s of r.scenes){
   const steps:Step[]=[];let reply:string|undefined;
@@ -71,13 +74,16 @@ export function glulinkStory(lang:Lang='zh-Hans',r:Raw=glulinkRaw()):Story{
   }
   for(const reward of s.rewards??[])if(reward.type===75){const c=r.collectibles.find(c=>c.id===reward.id);
    if(c){collectibles.push({id:String(c.id),name:textOf(c.name,lang,c.sprite),scene:s.id,icon:media(c.sprite)});steps.splice(steps.length-(steps.at(-1)?.type==='choice'||steps.at(-1)?.type==='ending'?1:0),0,{type:'collect',id:String(c.id)});}}
+  // Reward type 25 is a lobby wallpaper; 420 (S17-1E) is the animated Spine one (Illust_dating1), shown by its thumbnail.
+  for(const reward of s.rewards??[])if(reward.type===25)wallpapers.push({id:reward.id,scene:s.id,thumb:wallpaper(`thumb_specialIllust_${reward.id}`),
+   ...(reward.id===ANIMATED_WALLPAPER?{animated:true}:{src:wallpaper(`SpecialIllust${reward.id}`)})});
   const title=textOf(s.title,lang,s.id);
   scenes[s.id]={id:s.id,title:title.startsWith('#')?s.id:title,mode:modes[s.mode]??'unknown',synopsis:s.synopsis?textOf(s.synopsis,lang):'',steps,next:s.next,afterEnding:s.afterEnding,
    unlockEndings:s.afterEnding?r.scenes.find(x=>x.id===s.afterEnding)?.unlockScenes:undefined};
  }
  // Collectibles not handed out by a node reward (type 75) are listed so the panel shows the full set of 8.
  for(const c of r.collectibles)if(!collectibles.some(x=>x.id===String(c.id)))collectibles.push({id:String(c.id),name:textOf(c.name,lang,c.sprite),scene:'?',icon:media(c.sprite)});
- return {id:r.id,title:'格鲁铃',character:{name:'内布利斯',avatar:media(`icon_glulink_profile_illust_${r.defaults.DefaultProfilePictureId??1}`)},contacts:[{name:textOf(KNOWN_NEBRIS,lang,'内布利斯'),avatar:media(`icon_glulink_profile_illust_${r.defaults.DefaultProfilePictureId??1}`),note:'主角'},{name:textOf(r.npc.name,lang,'贝拉'),avatar:media('icon_glulink_npc_illust_1'),note:'视频通话'}],profilePictures:Array.from({length:32},(_,i)=>media(`icon_glulink_profile_illust_${i+1}`)),start:r.start,scenes,collectibles,endings};
+ return {id:r.id,title:'格鲁铃',character:{name:'内布利斯',avatar:media(`icon_glulink_profile_illust_${r.defaults.DefaultProfilePictureId??1}`)},contacts:[{name:textOf(KNOWN_NEBRIS,lang,'内布利斯'),avatar:media(`icon_glulink_profile_illust_${r.defaults.DefaultProfilePictureId??1}`),note:'主角'},{name:textOf(r.npc.name,lang,'贝拉'),avatar:media('icon_glulink_npc_illust_1'),note:'视频通话'}],profilePictures:Array.from({length:32},(_,i)=>media(`icon_glulink_profile_illust_${i+1}`)),start:r.start,scenes,collectibles,wallpapers,endings};
 }
 
 export const textCoverage=()=>glulinkRaw().textCoverage??{referenced:0,resolved:0};

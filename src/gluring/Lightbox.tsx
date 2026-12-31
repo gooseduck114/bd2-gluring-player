@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 /** Full-size image viewer: ← → browse the set, Esc or a click on the backdrop closes it. */
-export function Lightbox({images,index,setIndex,close}:{images:{src:string;caption?:string}[];index:number;setIndex:(i:number)=>void;close:()=>void}){
+export function Lightbox({images,index,setIndex,close,large}:{images:{src:string;caption?:string}[];index:number;setIndex:(i:number)=>void;close:()=>void;large?:boolean}){
  const n=images.length,cur=images[index];
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
@@ -11,7 +11,7 @@ export function Lightbox({images,index,setIndex,close}:{images:{src:string;capti
   window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key);
  },[index,n,close,setIndex]);
  if(!cur)return null;
- return <div className="gl-lightbox" role="dialog" aria-modal="true" aria-label="查看大图" onClick={close}>
+ return <div className={`gl-lightbox${large?' gl-lb-large':''}`} role="dialog" aria-modal="true" aria-label="查看大图" onClick={close}>
   <figure onClick={e=>e.stopPropagation()}>
    <img src={cur.src} alt={cur.caption??''}/>
    <figcaption>{cur.caption}{n>1&&<span>{index+1} / {n}</span>}</figcaption>

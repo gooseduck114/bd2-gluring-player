@@ -31,6 +31,19 @@ describe.runIf(hasRealStory)('GluringApp',()=>{
   fireEvent.keyDown(window,{key:'Escape'});expect(dialog()).toBeNull();
   fireEvent.click(screen.getAllByTitle('查看大图')[0]);expect(dialog()).toHaveTextContent('内布利斯');
  });
+
+ it('lists the 20 lobby wallpapers the scenes unlock and opens them large',()=>{
+  const story=glulinkStory();
+  expect(story.wallpapers).toHaveLength(20);
+  expect(story.wallpapers!.filter(w=>w.animated).map(w=>[w.id,w.scene])).toEqual([[420,'S17-1E']]);
+  render(<GluringApp story={story} ownedStories={[ownedSkin(3393)]}/>);
+  fireEvent.click(screen.getByText('联系人 / 收藏'));
+  expect(screen.getByText('壁纸（20）')).toBeInTheDocument();
+  fireEvent.click(screen.getByAltText('壁纸 P0').closest('button')!);
+  const img=screen.getByRole('dialog').querySelector('img')!;
+  expect(img.getAttribute('src')).toBe('/gluring-media/wallpaper/SpecialIllust357.webp');
+  expect(screen.getByRole('dialog')).toHaveTextContent('1 / 20');
+ });
 });
 
 describe('RichText',()=>{

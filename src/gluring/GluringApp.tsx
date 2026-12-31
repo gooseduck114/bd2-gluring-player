@@ -90,17 +90,19 @@ export function GluringApp({story,ownedStories=[],footer,settings}:{story:Story;
 
  const map=useMemo(()=>branchMap(story),[story]);
  const [mapView,setMapView]=useState<'tree'|'list'>('tree');
- const [viewer,setViewer]=useState<{images:{src:string;caption?:string}[];index:number}|null>(null);
+ const [viewer,setViewer]=useState<{images:{src:string;caption?:string}[];index:number;large?:boolean}|null>(null);
  const closeViewer=useCallback(()=>setViewer(null),[]);
  const contactImages=(story.contacts??[]).filter(c=>c.avatar).map(c=>({src:c.avatar!,caption:c.name}));
  const pictureImages=(story.profilePictures??[]).map((src,i)=>({src,caption:`头像 ${i+1}`}));
+ const wallpapers=story.wallpapers??[];
+ const wallpaperImages=wallpapers.map(w=>({src:w.src??w.thumb,caption:`${w.scene} ${story.scenes[w.scene]?.title??''}${w.animated?'（动态壁纸，这里是缩略图）':''}`}));
  const visible=state.play.log;
  const lastLine=[...visible].reverse().find(e=>e.scene===scene.id&&(e.kind==='msg'||e.kind==='content'||e.kind==='choice'));
  const lastNpc=[...visible].reverse().find(e=>(e.from==='npc'||e.kind==='content')&&e.scene===scene.id);
  const [nameDraft,setNameDraft]=useState(state.progress.playerName),[nameError,setNameError]=useState('');
 
  return <PlayerName.Provider value={state.progress.playerName}><div className="gluring">
-  {viewer&&<Lightbox images={viewer.images} index={viewer.index} setIndex={i=>setViewer(v=>v&&{...v,index:i})} close={closeViewer}/>}
+  {viewer&&<Lightbox images={viewer.images} index={viewer.index} large={viewer.large} setIndex={i=>setViewer(v=>v&&{...v,index:i})} close={closeViewer}/>}
   <header className="gl-toolbar">
    <strong>Gluring 原型 · {story.character.name}「{story.title}」</strong>
    <button type="button" onClick={()=>setState(s=>skip(s))} disabled={!!choice||ended}>跳过</button>
@@ -161,6 +163,8 @@ export function GluringApp({story,ownedStories=[],footer,settings}:{story:Story;
     {panel==='collection'&&<><h3>联系人</h3>
      <div className="gl-contacts">{(story.contacts??[]).map(c=><div key={c.name} className="gl-contact">{c.avatar&&<button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:contactImages,index:contactImages.findIndex(x=>x.src===c.avatar)})}><img src={c.avatar} alt={c.name} onError={e=>{e.currentTarget.hidden=true;}}/></button>}<b>{c.name}</b>{c.note&&<small>{c.note}</small>}</div>)}</div>
      {!!story.profilePictures?.length&&<><h3>头像（{story.profilePictures.length}）</h3><div className="gl-avatars">{story.profilePictures.map((src,i)=><button key={src} type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:pictureImages,index:i})}><img src={src} alt={`头像 ${i+1}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/></button>)}</div></>}
+     {!!wallpapers.length&&<><h3>壁纸（{wallpapers.length}）</h3><div className="gl-wallpapers">{wallpapers.map((w,i)=><figure key={w.id}><button type="button" className="gl-zoom" title="查看大图" onClick={()=>setViewer({images:wallpaperImages,index:i,large:true})}><img src={w.thumb} alt={`壁纸 ${w.scene}`} loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/>{w.animated&&<span className="gl-wp-tag">动态</span>}</button>
+      <figcaption><b>{w.scene}</b> {story.scenes[w.scene]?.title}<button type="button" onClick={()=>{setState(s=>restartFrom(s,w.scene));setPanel('none');}}>去 {w.scene}</button></figcaption></figure>)}</div></>}
      <h3>收藏（{story.collectibles.length}）</h3><ul>{story.collectibles.map(c=><li key={c.id} className="gl-collect seen">{c.icon&&<img src={c.icon} alt="" onError={e=>{e.currentTarget.hidden=true;}}/>}{c.name}<button type="button" onClick={()=>{setState(s=>restartFrom(s,c.scene));setPanel('none');}}>去 {c.scene}</button></li>)}</ul></>}
     {panel==='settings'&&<><h3>设置</h3>
      {settings}

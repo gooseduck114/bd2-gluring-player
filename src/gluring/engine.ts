@@ -42,7 +42,9 @@ export type Scene={id:string;title:string;mode:SceneMode;synopsis:string;steps:S
  /** After this scene's ending, the story may go on to this scene once every ending in unlockEndings is seen. */
  afterEnding?:string;unlockEndings?:string[]};
 export type Collectible={id:string;name:string;scene:string;icon?:string};
-export type Story={id:string;title:string;character:{name:string;avatar?:string};contacts?:{name:string;avatar?:string;note?:string}[];profilePictures?:string[];start:string;scenes:Record<string,Scene>;collectibles:Collectible[];endings:{id:string;kind:EndingKind;title:string}[]};
+/** Lobby wallpaper a scene unlocks (GlulinkNode reward type 25 → LobbySettingItemTable SpecialIllust<id>). src is unset for the animated one. */
+export type Wallpaper={id:number;scene:string;src?:string;thumb:string;animated?:boolean};
+export type Story={id:string;title:string;character:{name:string;avatar?:string};contacts?:{name:string;avatar?:string;note?:string}[];profilePictures?:string[];start:string;scenes:Record<string,Scene>;collectibles:Collectible[];wallpapers?:Wallpaper[];endings:{id:string;kind:EndingKind;title:string}[]};
 
 export type LogEntry={scene:string;step:number;from:Speaker;text:string;src?:string;meta?:LineMeta;kind?:'msg'|'image'|'choice'|'ending'|'collect'|'synopsis'|'scene'|'content'};
 
