@@ -15,13 +15,31 @@ With the PC standalone client installed and logged in once after the update:
 | `Assembly-CSharp.dll` | `<install dir>\BrownDust II_Data\Managed\` | `field_numbers.py` |
 | `catalog_alpha.json`, `file.json` | `%USERPROFILE%\AppData\LocalLow\Gamfs\BrownDust II\com.unity.addressables\` | `export_glulink_calls.py`, `catalog_lookup.py`, checking downloads |
 | Design-table cache | `...\LocalLow\Gamfs\BrownDust II\Data\t\` | `export_glulink*.py` (as plain SQLite, see pipeline.md) |
-| Bundle cache | the game's download cache, if it kept the bundles | `unpack_bundles.py` |
+| Bundle cache | the Unity cache folders listed in `StandaloneCachingPathList` (see 1a) | `local_bundles.py`, then `unpack_bundles.py` |
 
 If you have several installs, the first line of `...\LocalLow\Gamfs\BrownDust II\Player.log` names the one that actually ran. Copy the files somewhere else and work on the copies; never write into the game folders.
 
+## 1a. Bundles the client already downloaded
+
+Check your disk before going to the CDN. The client keeps every bundle it has downloaded in Unity's cache, unencrypted, one file per bundle:
+
+- The cache folders are in the PlayerPrefs value `StandaloneCachingPathList` (registry `HKCU\Software\Gamfs\BrownDust II`). There may be more than one, and they need not be inside the install folder.
+- Layout: `<cache root>\<bundleName>\<hash>\__data`. `bundleName` and `hash` are the fields of the same name in `file.json`. `__data` is the raw UnityFS bundle, and its MD5 is `file.json`'s `fileHash`.
+- `<version>.tied.dat` in the install folder is **not** a bundle store. It is the launcher's client package: a deflate ZIP holding one `<version>.tied`, which is a stored ZIP of the install folder (exe, DLLs and the few Local bundles in `StreamingAssets/aa`). The launcher updates it with xdelta3 diffs and unpacks it over the install. Story and character bundles are never in it.
+
+`tools/local_bundles.py` does the copying and checks every file against `file.json`:
+
+```
+python3 -I tools/local_bundles.py roots                                  # cache folders from the registry
+python3 -I tools/local_bundles.py cache <file.json> <bundle dir> glulink videocall_char003393
+python3 -I tools/local_bundles.py tied <install dir>/<version>.tied.dat <out dir>   # optional: the Local bundles
+```
+
+`cache` prints the bundles it could not find; only those need the CDN. In our check (2026-12-31 build), 12,166 of 12,473 Remote bundles were in the cache, and every sampled file matched its MD5.
+
 ## 2. Bundles from the official CDN
 
-The client streams its asset bundles from the official CDN, and our machine had not kept them, so we fetched the ones we needed the way ReDustX does:
+For bundles your cache doesn't have, fetch them the way ReDustX does:
 
 1. **Version folder.** ReDustX's `get_cdn_version` asks `https://mt.bd2.pmang.cloud/MaintenanceInfo` for the current bundle version (a protobuf reply; the request names the market). The version in your local `file.json` is only the build time, not the CDN folder name; using it returns 403.
 2. **Catalog.** `download_catalog` fetches `catalog_alpha.json` from `https://cdn.bd2.pmang.cloud/ServerData/<platform>/HD/<version>/`. If its hash matches your local `catalog_alpha.hash`, you are on the same build.

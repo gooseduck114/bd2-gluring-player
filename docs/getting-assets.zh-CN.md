@@ -15,13 +15,31 @@
 | `Assembly-CSharp.dll` | `<安装目录>\BrownDust II_Data\Managed\` | `field_numbers.py` |
 | `catalog_alpha.json`、`file.json` | `%USERPROFILE%\AppData\LocalLow\Gamfs\BrownDust II\com.unity.addressables\` | `export_glulink_calls.py`、`catalog_lookup.py`、核对下载 |
 | 设计表缓存 | `...\LocalLow\Gamfs\BrownDust II\Data\t\` | `export_glulink*.py`（需要是普通 SQLite，见 pipeline） |
-| bundle 缓存 | 游戏的下载缓存（如果它保留了 bundle） | `unpack_bundles.py` |
+| bundle 缓存 | `StandaloneCachingPathList` 里列出的 Unity 缓存目录（见 1a） | 先 `local_bundles.py`，再 `unpack_bundles.py` |
 
 装了不止一份时，`...\LocalLow\Gamfs\BrownDust II\Player.log` 第一行写的是实际运行的那份。把文件复制出来再处理，不要往游戏目录里写东西。
 
+## 1a. 客户端已经下载过的 bundle
+
+先查本机，再考虑 CDN。客户端下载过的 bundle 都存在 Unity 缓存里，没有加密，一个 bundle 一个文件：
+
+- 缓存目录记在 PlayerPrefs 的 `StandaloneCachingPathList`（注册表 `HKCU\Software\Gamfs\BrownDust II`）里。可能不止一个，也不一定在安装目录下。
+- 目录结构是 `<缓存根>\<bundleName>\<hash>\__data`。`bundleName` 和 `hash` 就是 `file.json` 里的同名字段。`__data` 是原始 UnityFS bundle，它的 MD5 等于 `file.json` 的 `fileHash`。
+- 安装目录里的 `<版本>.tied.dat` **不是** bundle 仓库，而是启动器用的客户端安装包：外层是 deflate ZIP，只有一个 `<版本>.tied`；`.tied` 是不压缩的 ZIP，装的是整个安装目录（exe、DLL，以及 `StreamingAssets/aa` 里少数几个 Local bundle）。启动器用 xdelta3 差分更新它，再解压覆盖安装目录。剧情和角色 bundle 不在里面。
+
+`tools/local_bundles.py` 负责复制，每个文件都按 `file.json` 校验：
+
+```
+python3 -I tools/local_bundles.py roots                                  # 从注册表列出缓存目录
+python3 -I tools/local_bundles.py cache <file.json> <bundle 目录> glulink videocall_char003393
+python3 -I tools/local_bundles.py tied <安装目录>/<版本>.tied.dat <输出目录>   # 可选：取 Local bundle
+```
+
+`cache` 会列出缓存里找不到的 bundle，只有这些需要去 CDN 下载。我们核对 2026-12-31 版时，12,473 个 Remote bundle 里有 12,166 个在缓存中，抽查的文件 MD5 全部一致。
+
 ## 2. 从官方 CDN 取 bundle
 
-客户端的素材 bundle 是从官方 CDN 按需下载的；我们的电脑上没有保留这些 bundle，所以按 ReDustX 的流程取了需要的那些：
+缓存里没有的 bundle，按 ReDustX 的流程下载：
 
 1. **版本目录。** ReDustX 的 `get_cdn_version` 向 `https://mt.bd2.pmang.cloud/MaintenanceInfo` 询问当前 bundle 版本（返回 protobuf，请求里带市场编号）。本机 `file.json` 里的版本号只是构建时间，不是 CDN 目录名，用它会 403。
 2. **目录文件。** `download_catalog` 从 `https://cdn.bd2.pmang.cloud/ServerData/<平台>/HD/<版本>/` 下载 `catalog_alpha.json`。它的哈希和本机 `catalog_alpha.hash` 一致，就说明是同一个版本。
